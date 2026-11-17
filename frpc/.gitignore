@@ -1,0 +1,9 @@
+# Build outputs
+/dist/
+/build_dir/
+*.upk
+*.tar.gz
+*.zip
+
+# local build counter (optional; remove this line to commit build number)
+.build-number

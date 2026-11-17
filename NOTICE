@@ -1,0 +1,10 @@
+Frpc Client
+Copyright 2026 oshima
+
+This repository contains an independent third-party graphical client for frp.
+It is not affiliated with, endorsed by, or sponsored by the frp project or
+UGREEN.
+
+The frp client/server binaries are distributed by the frp project under the
+Apache License 2.0:
+https://github.com/fatedier/frp
