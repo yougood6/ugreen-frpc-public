@@ -275,8 +275,8 @@ const msgType = ref('')
 const privacyModalVisible = ref(false)
 const privacyDeclined = ref(false)
 
-const privacyUrl = 'https://gitee.com/yougood6/ugreen-frpc-public/blob/master/PRIVACY.md'
-const termsUrl = 'https://gitee.com/yougood6/ugreen-frpc-public/blob/master/USER_AGREEMENT.md'
+const privacyUrl = 'https://gitee.com/yougood6/ugreen-frpc-public/blob/main/PRIVACY.md'
+const termsUrl = 'https://gitee.com/yougood6/ugreen-frpc-public/blob/main/USER_AGREEMENT.md'
 const PRIVACY_KEY = 'frpc.privacyAccepted.v1'
 
 const proxyModalVisible = ref(false)
