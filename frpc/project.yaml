@@ -48,12 +48,7 @@ i18n:
 
   zh-CN:
     name: Frpc客户端
-    description: >-
-      Frpc客户端是面向绿联 NAS 用户的第三方 frp 图形化客户端，用于把本地 Web、SSH、文件服务等通过用户自建的
-      frps 服务器映射到公网。支持 TCP、UDP、HTTP、HTTPS、STCP、XTCP 等代理类型，可添加多条映射、编辑高级
-      JSON 配置、一键启停、查看运行状态与日志，并支持运行中保存后自动重启。应用不创建账号、不收集账号信息；
-      服务器地址、端口、Token、代理配置和日志仅保存在 NAS 本地，不会上传开发者服务器。本应用与 frp 项目官方
-      无隶属关系。年龄分级：3 周岁及以上。技术支持：yougood6@qq.com。
+    description: Frpc客户端是面向绿联 NAS 用户的第三方 frp 图形化客户端，用于把本地 Web、SSH、文件服务等通过用户自建的 frps 服务器映射到公网。支持 TCP、UDP、HTTP、HTTPS、STCP、XTCP 等代理类型，可添加多条映射、编辑高级 JSON 配置、一键启停、查看运行状态与日志，并支持运行中保存后自动重启。应用不创建账号、不收集账号信息；服务器地址、端口、Token、代理配置和日志仅保存在 NAS 本地，不会上传开发者服务器。本应用与 frp 项目官方无隶属关系。年龄分级：3 周岁及以上。技术支持：yougood6@qq.com。
     author: 哦是吗
     official: https://gitee.com/yougood6/ugreen-frpc-public
     help: https://gitee.com/yougood6/ugreen-frpc-public/blob/master/HELP.md
