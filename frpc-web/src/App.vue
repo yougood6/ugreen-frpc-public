@@ -2,75 +2,74 @@
   <div class="app">
     <main class="main-panel">
       <div class="panel-body">
-      <section class="section-card toolbar-card">
-        <div class="toolbar">
-          <div class="toolbar-group">
-            <button class="btn btn-run" @click="runFrpc" :disabled="loading || running">
-              <span class="btn-icon" aria-hidden="true">
-                <svg viewBox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M4 3.5v9l8-4.5-8-4.5z"/></svg>
-              </span>启动
-            </button>
-            <button class="btn btn-stop" @click="openStopConfirm" :disabled="loading || !running">
-              <span class="btn-icon" aria-hidden="true">
-                <svg viewBox="0 0 16 16" width="14" height="14"><rect fill="currentColor" x="4" y="4" width="8" height="8" rx="1"/></svg>
-              </span>停止
-            </button>
-            <button class="btn btn-ghost" @click="openLogModal" :disabled="loading">
-              <span class="btn-icon" aria-hidden="true">
-                <svg viewBox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M3 4h10v1.2H3V4zm0 3.4h10v1.2H3V7.4zm0 3.4h10V12H3v-1.2z"/></svg>
-              </span>运行日志
-            </button>
-          </div>
-          <div class="toolbar-divider"></div>
-          <div class="toolbar-group">
-            <button class="btn btn-default" @click="loadConfig" :disabled="loading">重新加载</button>
-            <button class="btn btn-primary" @click="saveConfig" :disabled="loading || running">保存配置</button>
-            <button v-if="running" class="btn btn-restart" @click="saveAndRestart" :disabled="loading">保存并重启</button>
-          </div>
-          <div class="status-wrap">
-            <span v-if="running" class="status running">
-              <span class="status-dot"></span>运行中 · PID {{ pid }}
-            </span>
-            <span v-else class="status stopped">
-              <span class="status-dot"></span>已停止
-            </span>
-          </div>
-        </div>
-      </section>
-
-      <div class="config-tip">
-        <span class="config-tip-label">配置说明</span>
-        <p>表单覆盖常用项；<code>log</code>、<code>transport</code> 等高级配置请在 JSON 区域编辑（失焦后同步到表单）。运行中可直接修改，点击「保存并重启」生效。</p>
-      </div>
-
-      <section class="section-card connection-card">
-        <div class="section-head">
-          <span class="section-title section-title--blue">连接配置</span>
-        </div>
-        <div class="form-grid">
-          <label class="field-block">
-            <span class="field-label">服务器</span>
-            <input v-model="form.serverAddr" type="text" placeholder="IP 或域名" />
-          </label>
-          <label class="field-block field-block--sm">
-            <span class="field-label">端口</span>
-            <input v-model.number="form.serverPort" type="number" min="1" max="65535" />
-          </label>
-          <label class="field-block field-block--wide">
-            <span class="field-label">Token</span>
-            <input v-model="form.auth.token" type="text" placeholder="认证 Token" />
-          </label>
-        </div>
-      </section>
-
       <div class="config-layout">
-        <section class="section-card config-left">
-          <div class="section-head">
-            <span class="section-title section-title--green">代理列表</span>
-            <button class="add-btn" @click="openProxyModal(-1)">+ 添加代理</button>
+        <div class="config-left">
+          <section class="section-card toolbar-card">
+            <div class="toolbar">
+              <div class="toolbar-group">
+                <button v-if="!running" class="btn btn-run" @click="runFrpc" :disabled="loading">
+                  <span class="btn-icon" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M4 3.5v9l8-4.5-8-4.5z"/></svg>
+                  </span>启动
+                </button>
+                <button v-else class="btn btn-stop" @click="openStopConfirm" :disabled="loading">
+                  <span class="btn-icon" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" width="14" height="14"><rect fill="currentColor" x="4" y="4" width="8" height="8" rx="1"/></svg>
+                  </span>停止
+                </button>
+                <button class="btn btn-ghost" @click="openLogModal" :disabled="loading" title="运行日志">日志</button>
+              </div>
+              <div class="toolbar-group">
+                <button class="btn btn-default" @click="loadConfig" :disabled="loading" title="重新加载配置">重载</button>
+                <button class="btn btn-primary" @click="saveConfig" :disabled="loading || running" title="保存配置">保存</button>
+                <button v-if="running" class="btn btn-restart" @click="saveAndRestart" :disabled="loading" title="保存并重启">保存重启</button>
+              </div>
+              <div class="status-wrap">
+                <span v-if="running" class="status running" :title="`运行中，PID ${pid}`">
+                  <span class="status-dot"></span>
+                  <span class="status-running-label">运行中</span>
+                  <span class="status-sep">·</span>
+                  <span class="status-pid">PID {{ pid }}</span>
+                </span>
+                <span v-else class="status stopped">
+                  <span class="status-dot"></span>已停止
+                </span>
+              </div>
+            </div>
+          </section>
+
+          <div class="config-tip">
+            <span class="config-tip-label">配置说明</span>
+            <p>表单覆盖常用项；<code>log</code>、<code>transport</code> 等高级配置请在 JSON 区域编辑（失焦后同步到表单）。运行中可直接修改，点击「保存并重启」生效。</p>
           </div>
-          <div class="table-wrap">
-            <table class="proxy-table">
+
+          <section class="section-card connection-card">
+            <div class="section-head">
+              <span class="section-title section-title--blue">连接配置</span>
+            </div>
+            <div class="form-grid">
+              <label class="field-block">
+                <span class="field-label">服务器</span>
+                <input v-model="form.serverAddr" type="text" placeholder="IP 或域名" />
+              </label>
+              <label class="field-block field-block--sm">
+                <span class="field-label">端口</span>
+                <input v-model.number="form.serverPort" type="number" min="1" max="65535" />
+              </label>
+              <label class="field-block field-block--wide">
+                <span class="field-label">Token</span>
+                <input v-model="form.auth.token" type="text" placeholder="认证 Token" />
+              </label>
+            </div>
+          </section>
+
+          <section class="section-card proxy-card">
+            <div class="section-head">
+              <span class="section-title section-title--green">代理列表</span>
+              <button class="add-btn" @click="openProxyModal(-1)">+ 添加代理</button>
+            </div>
+            <div class="table-wrap">
+              <table class="proxy-table">
               <thead>
                 <tr>
                   <th class="col-name">名称</th>
@@ -97,9 +96,10 @@
                   </td>
                 </tr>
               </tbody>
-            </table>
-          </div>
-        </section>
+              </table>
+            </div>
+          </section>
+        </div>
 
         <section class="section-card config-right">
           <div class="section-head">
