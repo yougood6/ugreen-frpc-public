@@ -463,11 +463,13 @@ body {
 .config-left .toolbar-group {
   flex-wrap: nowrap;
   gap: 6px;
+  width: auto;
 }
 
 .config-left .status-wrap {
   margin-left: auto;
   flex: 0 0 auto;
+  width: auto;
   display: flex;
   justify-content: flex-end;
 }
@@ -1143,6 +1145,48 @@ body {
   .status-wrap {
     width: 100%;
     margin-left: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .config-left .toolbar {
+    flex-wrap: wrap;
+  }
+
+  .config-left .status-wrap {
+    flex: 1 0 100%;
+    width: 100%;
+    margin-left: 0;
+    justify-content: flex-start;
+  }
+
+  .proxy-table {
+    min-width: 0;
+  }
+
+  .proxy-table th,
+  .proxy-table td {
+    padding: 8px 5px;
+  }
+
+  .proxy-table .col-local-ip {
+    display: none;
+  }
+
+  .proxy-table .col-name {
+    min-width: 56px;
+  }
+
+  .proxy-table .col-type {
+    width: 46px;
+  }
+
+  .proxy-table .col-port {
+    width: 56px;
+  }
+
+  .proxy-table .col-actions {
+    width: 58px;
   }
 }
 
