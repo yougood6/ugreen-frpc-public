@@ -663,9 +663,14 @@ func main() {
 	mux.HandleFunc("/frpc/status", loggingMiddleware(handleStatus))
 	mux.HandleFunc("/frpc/log", loggingMiddleware(handleLog))
 
-	srv := &http.Server{Addr: ":15443", Handler: mux}
+	bindAddr := os.Getenv("FRPC_BIND_ADDR")
+	if bindAddr == "" {
+		bindAddr = "127.0.0.1:15443"
+	}
+
+	srv := &http.Server{Addr: bindAddr, Handler: mux}
 	go func() {
-		logInfo.Println("server starting on :15443")
+		logInfo.Printf("server starting on %s", bindAddr)
 		if err := srv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
 			logError.Println(err)
 			os.Exit(1)
