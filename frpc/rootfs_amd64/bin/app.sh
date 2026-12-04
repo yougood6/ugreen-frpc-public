@@ -3,7 +3,7 @@
 # 手动管理: bin/app.sh {start|stop|restart|status}
 # 应用中心由 project.yaml 的 start_cmd 直接启动 bin/frpc-server
 
-APP_ID="com.oshima.frpc"
+APP_ID="com.personal.oshima.frpc"
 PORT=15443
 
 log() {

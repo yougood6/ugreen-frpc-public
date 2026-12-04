@@ -1,8 +1,8 @@
-# Frpc客户端帮助文档
+# Frpc 客户端帮助文档
 
 ## 1. 应用是什么
 
-Frpc客户端是绿联 NAS 上的第三方 frp 图形化客户端。它调用官方 `frpc` 二进制，把 NAS 本地的 Web、SSH、文件服务等映射到用户自己的 `frps` 服务器，从而通过公网访问。
+Frpc 客户端是绿联 NAS 上的第三方 frp 图形化客户端。它调用官方 `frpc` 二进制，把 NAS 本地的 Web、SSH、文件服务等映射到用户自己的 `frps` 服务器，从而通过公网访问。
 
 > 本应用不提供 frps 服务器，也不与 frp 项目官方存在隶属关系。
 
@@ -29,13 +29,15 @@ Token：YOUR_TEST_TOKEN
 
 ## 3. 首次配置
 
-1. 打开 Frpc客户端。
+1. 打开 Frpc 客户端。
 2. 阅读并同意隐私政策和用户协议。
 3. 在「连接配置」填写：
    - 服务器：frps 的 IP 或域名
    - 端口：frps 服务端口
    - Token：与 frps 配置一致
 4. 点击「保存配置」。
+
+![简易模式](docs/screenshots/ui-simple-pc.png)
 
 ## 4. 添加代理
 
@@ -44,10 +46,10 @@ Token：YOUR_TEST_TOKEN
 | 字段 | 说明 |
 |---|---|
 | 名称 | 代理标识，例如 `web`、`ssh` |
-| 类型 | `tcp`、`udp`、`http`、`https`、`stcp`、`xtcp` |
+| 类型 | `tcp`、`udp` |
 | 本地 IP | NAS 上服务的地址，通常是 `127.0.0.1` |
 | 本地端口 | NAS 上服务的端口 |
-| 远程端口 | frps 上对外暴露的端口，TCP/UDP 需要 |
+| 远程端口 | frps 上对外暴露的端口 |
 
 TCP/UDP 示例：
 
@@ -61,21 +63,23 @@ TCP/UDP 示例：
 
 ### 高级类型说明
 
-- `http` / `https`：需要在 JSON 配置中补充 `customDomains` 或 `subdomain` 等字段，通常不需要 `remotePort`。
-- `stcp` / `xtcp`：需要在 JSON 配置中补充 `sk`，访问端还需要对应的 visitor 配置，通常不需要 `remotePort`。
-- 表单负责常用字段；完整参数请在「JSON 配置」区域编辑。
+- 简易模式只提供 `tcp`、`udp` 端口映射。
+- `http` / `https` 需要 `customDomains` 或 `subdomain` 等字段。
+- `stcp` / `xtcp` 需要 `sk`，访问端还需要对应的 visitor 配置。
+- 以上高级协议请切换到「TOML 模式」，直接编辑完整配置。
 
 ## 5. 启动、停止与修改
 
 - 停止状态下点击「保存配置」，只保存不启动。
 - 点击「启动」，应用会保存当前配置并启动 frpc。
-- 运行中可以直接修改表单或 JSON，然后点击「保存并重启」让新配置生效。
+- 运行中可以直接修改当前 Tab 的表单或 TOML，然后点击「保存并重启」让新配置生效。
+- 运行中不能切换到另一个 Tab，需要先停止服务。
 - 运行中点击「停止」会中断当前穿透连接。
 - 如果只是修改配置但不想立即生效，可以先停止，再保存。
 
 ## 6. 查看状态和日志
 
-- 顶部状态栏显示「运行中 · PID」或「已停止」。
+- 顶部状态栏显示「运行中 · 简易模式/TOML 模式 · PID」或「已停止」。
 - 点击「运行日志」查看 frpc 输出。
 - 日志窗口只加载最近 256 KB，运行中每 2 秒刷新。
 - 日志文件达到 2 MB 后自动轮转，最多保留 2 个备份。
@@ -151,7 +155,7 @@ fatal error: removed GODEBUG "tlskyber" set to old value "0"
 
 - 在应用内删除代理和配置。
 - 停止 frpc 后卸载应用。
-- 如需彻底清除，检查 `/volume1/@appdata/com.oshima.frpc` 并删除残留数据。
+- 如需彻底清除，检查 `/volume1/@appdata/com.personal.oshima.frpc` 并删除残留数据。
 
 ## 11. 技术支持
 

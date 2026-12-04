@@ -9,11 +9,26 @@ Frpc Client 是一个面向绿联 NAS（UGOS Pro）的第三方 frp 图形化客
 - 图形化填写 frps 地址、端口和认证 Token。
 - 首次启动展示隐私政策与用户协议，明确同意后才进入应用。
 - 添加、编辑、删除多条代理映射。
-- 常用字段使用表单，完整参数可使用 JSON 编辑器。
+- 简易模式支持 TCP/UDP 端口映射；HTTP、HTTPS、STCP、XTCP 等高级协议使用 TOML 编辑器配置。
 - 一键启动/停止，运行中可编辑并「保存并重启」。
 - 显示运行状态、进程 PID 和运行日志。
 - 配置、日志和 PID 保存在 NAS 本地应用数据目录。
 - 支持 amd64 / arm64。
+
+## 界面预览
+
+简易模式：左侧是配置说明与连接信息，右侧是代理列表，支持 TCP / UDP。
+
+![简易模式](docs/screenshots/ui-simple-pc.png)
+
+TOML 模式：完整 frpc 配置，带行号与语法高亮，两套配置互不影响。运行中不能切换 Tab，需要先停止。
+
+![TOML 模式](docs/screenshots/ui-toml-pc.png)
+
+移动端（手机浏览器访问 NAS 时）：
+
+<img src="docs/screenshots/ui-simple-mobile.png" width="300" alt="移动端简易模式">
+<img src="docs/screenshots/ui-toml-mobile.png" width="300" alt="移动端 TOML 模式">
 
 ## 目录结构
 

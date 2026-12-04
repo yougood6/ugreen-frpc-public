@@ -2,147 +2,157 @@
   <div class="app">
     <main class="main-panel">
       <div class="panel-body">
-      <div class="config-layout">
-        <div class="config-left">
-          <section class="section-card toolbar-card">
-            <div class="toolbar">
-              <div class="toolbar-group">
-                <button v-if="!running" class="btn btn-run" @click="runFrpc" :disabled="loading">
-                  <span class="btn-icon" aria-hidden="true">
-                    <svg viewBox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M4 3.5v9l8-4.5-8-4.5z"/></svg>
-                  </span>启动
-                </button>
-                <button v-else class="btn btn-stop" @click="openStopConfirm" :disabled="loading">
-                  <span class="btn-icon" aria-hidden="true">
-                    <svg viewBox="0 0 16 16" width="14" height="14"><rect fill="currentColor" x="4" y="4" width="8" height="8" rx="1"/></svg>
-                  </span>停止
-                </button>
-                <button class="btn btn-ghost" @click="openLogModal" :disabled="loading" title="运行日志">日志</button>
-              </div>
-              <div class="toolbar-group">
-                <button class="btn btn-default" @click="loadConfig" :disabled="loading" title="重新加载配置">重载</button>
-                <button class="btn btn-primary" @click="saveConfig" :disabled="loading || running" title="保存配置">保存</button>
-                <button v-if="running" class="btn btn-restart" @click="saveAndRestart" :disabled="loading" title="保存并重启">保存重启</button>
-              </div>
-              <div class="status-wrap">
-                <span v-if="running" class="status running" :title="`运行中，PID ${pid}`">
-                  <span class="status-dot"></span>
-                  <span class="status-running-label">运行中</span>
-                  <span class="status-sep">·</span>
-                  <span class="status-pid">PID {{ pid }}</span>
-                </span>
-                <span v-else class="status stopped">
-                  <span class="status-dot"></span>已停止
-                </span>
-              </div>
+        <section class="section-card toolbar-card top-toolbar-card">
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <button v-if="!running" class="btn btn-run" @click="runFrpc" :disabled="loading">
+                <span class="btn-icon" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M4 3.5v9l8-4.5-8-4.5z"/></svg>
+                </span>启动
+              </button>
+              <button v-else class="btn btn-stop" @click="openStopConfirm" :disabled="loading">
+                <span class="btn-icon" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" width="14" height="14"><rect fill="currentColor" x="4" y="4" width="8" height="8" rx="1"/></svg>
+                </span>停止
+              </button>
+              <button class="btn btn-ghost" @click="openLogModal" :disabled="loading" title="运行日志">日志</button>
             </div>
-          </section>
-
-          <div class="config-tip">
-            <span class="config-tip-label">配置说明</span>
-            <p>表单覆盖常用项；<code>log</code>、<code>transport</code> 等高级配置请在 JSON 区域编辑（失焦后同步到表单）。运行中可直接修改，点击「保存并重启」生效。</p>
+            <div class="status-wrap">
+              <span v-if="running" class="status running" :title="`运行中，${runningModeLabel}，PID ${pid}`">
+                <span class="status-dot"></span>
+                运行中 · {{ runningModeLabel }} · PID {{ pid }}
+              </span>
+              <span v-else class="status stopped">
+                <span class="status-dot"></span>已停止
+              </span>
+            </div>
           </div>
+        </section>
 
-          <section class="section-card connection-card">
-            <div class="section-head">
-              <span class="section-title section-title--blue">连接配置</span>
-            </div>
-            <div class="form-grid">
-              <label class="field-block">
-                <span class="field-label">服务器</span>
-                <input v-model="form.serverAddr" type="text" placeholder="IP 或域名" />
-              </label>
-              <label class="field-block field-block--sm">
-                <span class="field-label">端口</span>
-                <input v-model.number="form.serverPort" type="number" min="1" max="65535" />
-              </label>
-              <label class="field-block field-block--wide">
-                <span class="field-label">Token</span>
-                <input v-model="form.auth.token" type="text" placeholder="认证 Token" />
-              </label>
-            </div>
-          </section>
-
-          <section class="section-card proxy-card">
-            <div class="section-head">
-              <span class="section-title section-title--green">代理列表</span>
-              <button class="add-btn" @click="openProxyModal(-1)">+ 添加代理</button>
-            </div>
-            <div class="table-wrap">
-              <table class="proxy-table">
-              <thead>
-                <tr>
-                  <th class="col-name">名称</th>
-                  <th class="col-type">类型</th>
-                  <th class="col-local-ip">本地地址</th>
-                  <th class="col-port">本地端口</th>
-                  <th class="col-port">远程端口</th>
-                  <th class="col-actions">操作</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr v-if="form.proxies.length === 0">
-                  <td colspan="6" class="empty-cell">暂无代理，点击「+ 添加」</td>
-                </tr>
-                <tr v-for="(proxy, index) in form.proxies" :key="index">
-                  <td class="col-name" :title="proxy.name || ''">{{ proxy.name || '-' }}</td>
-                  <td class="col-type"><span class="tag">{{ proxy.type }}</span></td>
-                  <td class="col-local-ip">{{ proxy.localIP }}</td>
-                  <td class="col-port">{{ proxy.localPort || '-' }}</td>
-                  <td class="col-port">{{ proxy.remotePort || '-' }}</td>
-                  <td class="col-actions">
-                    <button class="link-btn" @click="openProxyModal(index)">编辑</button>
-                    <button class="link-btn danger" @click="removeProxy(index)">删除</button>
-                  </td>
-                </tr>
-              </tbody>
-              </table>
-            </div>
-          </section>
+        <div class="config-tabs" role="tablist">
+          <button
+            :class="['config-tab', { active: activeTab === 'simple' }]"
+            role="tab"
+            :aria-selected="activeTab === 'simple'"
+            @click="requestTab('simple')"
+          >简易模式</button>
+          <button
+            :class="['config-tab', { active: activeTab === 'toml' }]"
+            role="tab"
+            :aria-selected="activeTab === 'toml'"
+            @click="requestTab('toml')"
+          >TOML 模式</button>
         </div>
 
-        <section class="section-card config-right">
-          <div class="section-head">
-            <span class="section-title section-title--purple">JSON 配置</span>
-            <span v-if="jsonError" class="json-error">{{ jsonError }}</span>
-          </div>
-          <textarea
-            v-model="jsonText"
-            class="json-editor"
-            spellcheck="false"
-            @focus="onJsonFocus"
-            @blur="onJsonBlur"
-            @input="onJsonInput"
-          ></textarea>
-          <details class="toml-guide">
-            <summary>TOML → JSON 对照</summary>
-            <div class="guide-body">
-              <p class="guide-desc">保存格式为 JSON。从 TOML 迁移时可参考：</p>
-              <div class="guide-block">
-                <span class="guide-label">服务器 / 认证</span>
-                <pre class="guide-code"># TOML
-serverAddr = "1.2.3.4"
-serverPort = 7000
-[auth]
-token = "your-token"</pre>
-                <pre class="guide-code">// JSON
-{
-  "serverAddr": "1.2.3.4",
-  "serverPort": 7000,
-  "auth": { "token": "your-token" }
-}</pre>
+        <section v-show="activeTab === 'simple'" class="tab-panel simple-panel">
+          <div class="simple-columns">
+            <div class="simple-left">
+              <div class="config-tip">
+                <span class="config-tip-label">配置说明</span>
+                <p>简易模式仅支持 <code>tcp</code>、<code>udp</code> 端口映射；HTTP、HTTPS、STCP、XTCP 等高级协议请在 TOML 模式中配置。</p>
               </div>
-              <p class="guide-note">TOML 的 <code>a.b</code> 一般对应 JSON 的嵌套对象 <code>"a": { "b": ... }</code>。</p>
+
+              <section class="section-card connection-card">
+                <div class="section-head">
+                  <span class="section-title section-title--blue">连接配置</span>
+                </div>
+                <div class="form-grid">
+                  <label class="field-block">
+                    <span class="field-label">服务器</span>
+                    <input v-model="form.serverAddr" type="text" placeholder="IP 或域名" />
+                  </label>
+                  <label class="field-block field-block--sm">
+                    <span class="field-label">端口</span>
+                    <input v-model.number="form.serverPort" type="number" min="1" max="65535" />
+                  </label>
+                  <label class="field-block field-block--wide">
+                    <span class="field-label">Token</span>
+                    <input v-model="form.auth.token" type="text" placeholder="认证 Token" />
+                  </label>
+                </div>
+              </section>
             </div>
-          </details>
+
+            <section class="section-card proxy-card simple-right">
+              <div class="section-head">
+                <span class="section-title section-title--green">代理列表</span>
+                <button class="add-btn" @click="openProxyModal(-1)">+ 添加代理</button>
+              </div>
+              <div class="table-wrap">
+                <table class="proxy-table">
+                  <thead>
+                    <tr>
+                      <th class="col-name">名称</th>
+                      <th class="col-type">类型</th>
+                      <th class="col-local-ip">本地地址</th>
+                      <th class="col-port">本地端口</th>
+                      <th class="col-port">远程端口</th>
+                      <th class="col-actions">操作</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr v-if="form.proxies.length === 0">
+                      <td colspan="6" class="empty-cell">暂无代理，点击「+ 添加」</td>
+                    </tr>
+                    <tr v-for="(proxy, index) in form.proxies" :key="index">
+                      <td class="col-name" :title="proxy.name || ''">{{ proxy.name || '-' }}</td>
+                      <td class="col-type"><span class="tag">{{ proxy.type }}</span></td>
+                      <td class="col-local-ip">{{ proxy.localIP }}</td>
+                      <td class="col-port">{{ proxy.localPort || '-' }}</td>
+                      <td class="col-port">{{ proxy.remotePort || '-' }}</td>
+                      <td class="col-actions">
+                        <button class="link-btn" @click="openProxyModal(index)">编辑</button>
+                        <button class="link-btn danger" @click="removeProxy(index)">删除</button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+
+          <div class="tab-actions">
+            <button class="btn btn-default" @click="loadSimpleConfig" :disabled="loading">重新加载</button>
+            <button class="btn btn-primary" @click="saveSimpleConfig" :disabled="loading || running">保存配置</button>
+            <button v-if="running" class="btn btn-restart" @click="saveSimpleAndRestart" :disabled="loading">保存并重启</button>
+          </div>
         </section>
-      </div>
+
+        <section v-show="activeTab === 'toml'" class="tab-panel toml-panel">
+          <div class="section-card toml-card">
+            <div class="section-head">
+              <span class="section-title section-title--purple">TOML 配置</span>
+            </div>
+            <div ref="tomlEditorRef" class="toml-editor"></div>
+          </div>
+
+          <div class="tab-actions">
+            <button class="btn btn-default" @click="loadTomlConfig" :disabled="loading">重新加载</button>
+            <button class="btn btn-primary" @click="saveTomlConfig" :disabled="loading || running">保存配置</button>
+            <button v-if="running" class="btn btn-restart" @click="saveTomlAndRestart" :disabled="loading">保存并重启</button>
+          </div>
+        </section>
 
         <div v-if="message" :class="['msg', msgType]">{{ message }}</div>
       </div>
     </main>
 
     <Teleport to="body">
+      <div v-if="tabBlockVisible" class="modal-mask" @click.self="closeTabBlock">
+        <div class="modal modal-confirm">
+          <div class="modal-header">
+            <span>无法切换配置</span>
+            <button class="modal-close" @click="closeTabBlock">&times;</button>
+          </div>
+          <div class="modal-body">
+            <p class="confirm-text">当前正在运行{{ runningModeLabel }}，请先停止服务后再切换配置。</p>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-primary" @click="closeTabBlock">知道了</button>
+          </div>
+        </div>
+      </div>
+
       <div v-if="privacyModalVisible" class="modal-mask privacy-mask">
         <div class="modal modal-privacy">
           <div class="modal-header">
@@ -150,7 +160,7 @@ token = "your-token"</pre>
           </div>
           <div class="modal-body privacy-body">
             <p class="privacy-intro">
-              Frpc客户端是独立的第三方 frp 图形化客户端，与 frp 项目官方、绿联官方均无隶属关系。
+              Frpc 客户端是独立的第三方 frp 图形化客户端，与 frp 项目官方、绿联官方均无隶属关系。
               使用前请阅读并同意以下内容：
             </p>
             <ul class="privacy-list">
@@ -227,10 +237,6 @@ token = "your-token"</pre>
                 <select v-model="proxyDraft.type">
                   <option value="tcp">tcp</option>
                   <option value="udp">udp</option>
-                  <option value="http">http</option>
-                  <option value="https">https</option>
-                  <option value="stcp">stcp</option>
-                  <option value="xtcp">xtcp</option>
                 </select>
               </label>
               <label class="field">
@@ -260,6 +266,12 @@ token = "your-token"</pre>
 
 <script setup>
 import { ref, computed, onMounted, nextTick, watch } from 'vue'
+import { minimalSetup, EditorView } from 'codemirror'
+import { lineNumbers, highlightActiveLine, highlightActiveLineGutter } from '@codemirror/view'
+import { EditorState } from '@codemirror/state'
+import { StreamLanguage, bracketMatching } from '@codemirror/language'
+import { toml } from '@codemirror/legacy-modes/mode/toml'
+import { oneDark } from '@codemirror/theme-one-dark'
 import { ansiToHtml } from './ansi.ts'
 
 const log = ref('')
@@ -274,10 +286,16 @@ const message = ref('')
 const msgType = ref('')
 const privacyModalVisible = ref(false)
 const privacyDeclined = ref(false)
+const tabBlockVisible = ref(false)
+const activeTab = ref('simple')
+const runningMode = ref('json')
+const tomlText = ref('')
+const tomlEditorRef = ref(null)
 
 const privacyUrl = 'https://gitee.com/yougood6/ugreen-frpc-public/blob/main/PRIVACY.md'
 const termsUrl = 'https://gitee.com/yougood6/ugreen-frpc-public/blob/main/USER_AGREEMENT.md'
 const PRIVACY_KEY = 'frpc.privacyAccepted.v1'
+const TAB_KEY = 'frpc.activeTab.v1'
 
 const proxyModalVisible = ref(false)
 const editingProxyIndex = ref(-1)
@@ -287,6 +305,7 @@ const jsonText = ref('')
 const jsonError = ref('')
 
 let pollTimer = null
+let tomlEditor = null
 let syncLock = false
 let jsonFocused = false
 let jsonInputTimer = null
@@ -323,6 +342,8 @@ function ensureLoginFailExit(cfg) {
 
 const form = ref(defaultForm())
 
+const runningModeLabel = computed(() => (runningMode.value === 'toml' ? 'TOML 模式' : '简易模式'))
+
 const logHtml = computed(() => {
   if (!log.value) return '<span class="log-empty">暂无日志</span>'
   return ansiToHtml(log.value)
@@ -343,6 +364,65 @@ function showMsg(text, type = 'info') {
 async function api(url, options = {}) {
   const res = await fetch(url, options)
   return await res.json()
+}
+
+function requestTab(tab) {
+  if (tab === activeTab.value) return
+  if (running.value) {
+    tabBlockVisible.value = true
+    return
+  }
+  activeTab.value = tab
+  try {
+    localStorage.setItem(TAB_KEY, tab)
+  } catch {}
+}
+
+function closeTabBlock() {
+  tabBlockVisible.value = false
+}
+
+function createTomlEditor() {
+  if (tomlEditor || !tomlEditorRef.value) return
+  tomlEditor = new EditorView({
+    state: EditorState.create({
+      doc: tomlText.value,
+      extensions: [
+        minimalSetup,
+        lineNumbers(),
+        highlightActiveLineGutter(),
+        highlightActiveLine(),
+        bracketMatching(),
+        StreamLanguage.define(toml),
+        oneDark,
+        EditorView.theme({
+          '&': { height: '100%', fontSize: '13px' },
+          '.cm-scroller': {
+            fontFamily: '"Cascadia Code", "Fira Code", Consolas, monospace',
+            lineHeight: '1.6',
+            overflow: 'auto'
+          },
+          '.cm-content': { padding: '10px 0' },
+          '.cm-gutters': { borderRight: '1px solid #2d333b' }
+        }),
+        EditorView.updateListener.of((update) => {
+          if (update.docChanged) {
+            tomlText.value = update.state.doc.toString()
+          }
+        })
+      ]
+    }),
+    parent: tomlEditorRef.value
+  })
+}
+
+function setTomlText(text) {
+  tomlText.value = text || ''
+  if (tomlEditor) {
+    tomlEditor.dispatch({
+      changes: { from: 0, to: tomlEditor.state.doc.length, insert: tomlText.value }
+    })
+  }
 }
 
 function normalizeConfig(data) {
@@ -372,9 +452,7 @@ function validateProxy(p, label) {
   if (!p.name.trim()) return `${label}缺少名称`
   if (!p.localIP.trim()) return `${label}缺少本地 IP`
   if (!p.localPort || p.localPort < 1) return `${label}本地端口无效`
-  if ((p.type === 'tcp' || p.type === 'udp') && (!p.remotePort || p.remotePort < 1)) {
-    return `${label}远程端口无效`
-  }
+  if (!p.remotePort || p.remotePort < 1) return `${label}远程端口无效`
   return ''
 }
 
@@ -541,12 +619,16 @@ async function checkStatus() {
     if (res.code === 200 && res.data) {
       running.value = res.data.running
       pid.value = res.data.pid || null
-      if (running.value) startPolling()
+      runningMode.value = res.data.configType === 'toml' ? 'toml' : 'json'
+      if (running.value) {
+        activeTab.value = runningMode.value === 'toml' ? 'toml' : 'simple'
+        startPolling()
+      }
     }
   } catch {}
 }
 
-async function loadConfig() {
+async function loadSimpleConfig() {
   loading.value = true
   message.value = ''
   try {
@@ -568,7 +650,23 @@ async function loadConfig() {
   loading.value = false
 }
 
-async function saveConfig() {
+async function loadTomlConfig() {
+  loading.value = true
+  message.value = ''
+  try {
+    const res = await api('/frpc/config/toml')
+    if (res.code === 200) {
+      setTomlText(typeof res.data === 'string' ? res.data : '')
+    } else {
+      showMsg(res.msg || '加载失败', 'error')
+    }
+  } catch (e) {
+    showMsg('加载失败: ' + e.message, 'error')
+  }
+  loading.value = false
+}
+
+async function saveSimpleConfig() {
   if (running.value) {
     showMsg('运行中请使用「保存并重启」', 'error')
     return
@@ -593,7 +691,7 @@ async function saveConfig() {
   loading.value = false
 }
 
-async function saveAndRestart() {
+async function saveSimpleAndRestart() {
   const { data, err } = getConfigForSave()
   if (err) {
     showMsg(err, 'error')
@@ -609,6 +707,60 @@ async function saveAndRestart() {
     })
     if (res.code === 200) {
       running.value = true
+      runningMode.value = 'json'
+      showMsg(res.msg || '已保存并重启', 'info')
+      await checkStatus()
+      startPolling()
+    } else {
+      showMsg(res.msg || '保存并重启失败', 'error')
+      await checkStatus()
+    }
+  } catch (e) {
+    showMsg('保存并重启失败: ' + e.message, 'error')
+  }
+  loading.value = false
+}
+
+async function saveTomlConfig() {
+  if (running.value) {
+    showMsg('运行中请使用「保存并重启」', 'error')
+    return
+  }
+  if (!tomlText.value.trim()) {
+    showMsg('TOML 配置不能为空', 'error')
+    return
+  }
+  loading.value = true
+  message.value = ''
+  try {
+    const res = await api('/frpc/config/toml', {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+      body: tomlText.value
+    })
+    showMsg(res.code === 200 ? '保存成功' : res.msg, res.code === 200 ? 'info' : 'error')
+  } catch (e) {
+    showMsg('保存失败: ' + e.message, 'error')
+  }
+  loading.value = false
+}
+
+async function saveTomlAndRestart() {
+  if (!tomlText.value.trim()) {
+    showMsg('TOML 配置不能为空', 'error')
+    return
+  }
+  loading.value = true
+  message.value = ''
+  try {
+    const res = await api('/frpc/config/toml?restart=1', {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+      body: tomlText.value
+    })
+    if (res.code === 200) {
+      running.value = true
+      runningMode.value = 'toml'
       showMsg(res.msg || '已保存并重启', 'info')
       await checkStatus()
       startPolling()
@@ -623,18 +775,30 @@ async function saveAndRestart() {
 }
 
 async function runFrpc() {
-  const { data, err } = getConfigForSave()
-  if (err) {
-    showMsg(err, 'error')
-    return
+  const configType = activeTab.value === 'toml' ? 'toml' : 'json'
+  let body = ''
+  if (configType === 'toml') {
+    if (!tomlText.value.trim()) {
+      showMsg('TOML 配置不能为空', 'error')
+      return
+    }
+    body = tomlText.value
+  } else {
+    const { data, err } = getConfigForSave()
+    if (err) {
+      showMsg(err, 'error')
+      return
+    }
+    body = JSON.stringify(data)
   }
+
   loading.value = true
   message.value = ''
   try {
-    const saveRes = await api('/frpc/config/json', {
+    const saveRes = await api(`/frpc/config/${configType}`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data)
+      headers: { 'Content-Type': configType === 'toml' ? 'text/plain; charset=utf-8' : 'application/json' },
+      body
     })
     if (saveRes.code !== 200) {
       showMsg(saveRes.msg, 'error')
@@ -644,10 +808,11 @@ async function runFrpc() {
     const res = await api('/frpc/run', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ type: 'json' })
+      body: JSON.stringify({ type: configType })
     })
     if (res.code === 200) {
       running.value = true
+      runningMode.value = configType
       showMsg('启动成功', 'info')
       await checkStatus()
       startPolling()
@@ -720,6 +885,10 @@ function startPolling() {
       if (res.code === 200 && res.data) {
         running.value = res.data.running
         pid.value = res.data.pid || null
+        runningMode.value = res.data.configType === 'toml' ? 'toml' : 'json'
+        if (running.value) {
+          activeTab.value = runningMode.value === 'toml' ? 'toml' : 'simple'
+        }
         if (!running.value) {
           if (!logModalVisible.value) stopPolling()
         }
@@ -738,7 +907,15 @@ function stopPolling() {
 
 async function initApp() {
   await checkStatus()
-  await loadConfig()
+  try {
+    const savedTab = localStorage.getItem(TAB_KEY)
+    if (!running.value && (savedTab === 'simple' || savedTab === 'toml')) {
+      activeTab.value = savedTab
+    }
+  } catch {}
+  await Promise.all([loadSimpleConfig(), loadTomlConfig()])
+  await nextTick()
+  createTomlEditor()
 }
 
 function acceptPrivacy() {

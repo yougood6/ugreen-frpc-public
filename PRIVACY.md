@@ -1,13 +1,13 @@
 # 隐私政策 / Privacy Policy
 
 生效日期：2026-11-17
-适用应用：Frpc客户端（`com.oshima.frpc`）
+适用应用：Frpc 客户端（`com.personal.oshima.frpc`）
 
 ## 中文
 
 ### 1. 我们收集什么
 
-Frpc客户端不创建账号，不收集账号、通讯录、位置、设备标识、浏览历史等个人信息，也不包含统计、广告或第三方追踪 SDK。
+Frpc 客户端不创建账号，不收集账号、通讯录、位置、设备标识、浏览历史等个人信息，也不包含统计、广告或第三方追踪 SDK。
 
 应用需要用户主动填写 frps 服务器地址、端口、认证 Token 和代理映射参数，才能建立内网穿透连接。这些信息属于用户的连接配置，由用户自行提供。
 
@@ -21,7 +21,7 @@ Frpc客户端不创建账号，不收集账号、通讯录、位置、设备标�
 - frpc 运行日志和服务日志
 - 运行状态和进程 PID
 
-默认目录为 `/volume1/@appdata/com.oshima.frpc`。Token 以明文 JSON 保存在本地配置文件中，应用依赖 NAS 的文件权限和登录权限进行保护，不会对 Token 做额外加密。
+默认目录为 `/volume1/@appdata/com.personal.oshima.frpc`。Token 以明文 JSON 保存在本地配置文件中，应用依赖 NAS 的文件权限和登录权限进行保护，不会对 Token 做额外加密。
 
 ### 3. 数据传输
 
@@ -46,7 +46,7 @@ Frpc客户端不创建账号，不收集账号、通讯录、位置、设备标�
 - 配置在用户主动删除或卸载应用前持续保存在本地。
 - 运行日志按 2 MB 轮转，最多保留 2 个备份。
 - 用户可以在应用内修改配置，或删除应用数据目录来清除本地配置和日志。
-- 卸载应用时，是否保留应用数据由 UGOS 的卸载策略决定；如需彻底删除，请在卸载后检查 `/volume1/@appdata/com.oshima.frpc`。
+- 卸载应用时，是否保留应用数据由 UGOS 的卸载策略决定；如需彻底删除，请在卸载后检查 `/volume1/@appdata/com.personal.oshima.frpc`。
 
 ### 7. 用户权利
 
@@ -87,7 +87,7 @@ The app stores the following in the NAS application data directory:
 - frpc and service logs
 - runtime status and process ID
 
-The default directory is `/volume1/@appdata/com.oshima.frpc`. The token is stored as plaintext JSON and is protected by NAS file and login permissions; it is not additionally encrypted by the app.
+The default directory is `/volume1/@appdata/com.personal.oshima.frpc`. The token is stored as plaintext JSON and is protected by NAS file and login permissions; it is not additionally encrypted by the app.
 
 ### 3. Data transmission
 
@@ -112,7 +112,7 @@ Third-party components are governed by their own documentation and licenses.
 - Settings remain local until the user deletes them or uninstalls the app.
 - Runtime logs rotate at 2 MB with at most 2 backups.
 - Users can edit settings in the app or delete the application data directory to remove local settings and logs.
-- Whether app data is retained after uninstall depends on UGOS uninstall behavior. To remove all data, check `/volume1/@appdata/com.oshima.frpc` after uninstalling.
+- Whether app data is retained after uninstall depends on UGOS uninstall behavior. To remove all data, check `/volume1/@appdata/com.personal.oshima.frpc` after uninstalling.
 
 ### 7. Your rights
 

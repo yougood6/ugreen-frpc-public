@@ -110,16 +110,50 @@ func handleConfigToml(w http.ResponseWriter, r *http.Request) {
 			writeJSON(w, 400, err.Error(), nil)
 			return
 		}
-		if _, running := resolveFrpcRunning(); running {
-			writeJSON(w, http.StatusConflict, "frpc 运行中，请先停止后再保存配置", nil)
+
+		restart := false
+		switch strings.ToLower(strings.TrimSpace(r.URL.Query().Get("restart"))) {
+		case "1", "true", "yes":
+			restart = true
+		}
+		_, wasRunning := resolveFrpcRunning()
+		if wasRunning && !restart {
+			writeJSON(w, http.StatusConflict, "frpc 运行中，请先停止或使用「保存并重启」", nil)
 			return
 		}
+
 		if err := writeFileAtomic(path, body, 0644); err != nil {
 			logError.Printf("write %s: %v", path, err)
 			writeJSON(w, 500, err.Error(), nil)
 			return
 		}
 		logInfo.Printf("saved %s (%d bytes)", path, len(body))
+
+		if restart {
+			if wasRunning {
+				if pid, _, err := stopFrpc(); err != nil {
+					logError.Printf("stop frpc for restart: %v", err)
+					writeJSON(w, 500, "配置已保存，但停止旧进程失败: "+err.Error(), nil)
+					return
+				} else if pid > 0 {
+					logInfo.Printf("stopped frpc (pid %d) for restart", pid)
+				}
+			}
+			pid, err := startFrpc("toml")
+			if err != nil {
+				logError.Printf("restart frpc (toml): %v", err)
+				writeJSON(w, 500, "配置已保存，但启动失败: "+err.Error(), nil)
+				return
+			}
+			msg := "已保存并启动"
+			if wasRunning {
+				msg = "已保存并重启"
+			}
+			logInfo.Printf("%s (toml), pid %d", msg, pid)
+			writeJSON(w, 200, msg, map[string]interface{}{"pid": pid})
+			return
+		}
+
 		writeJSON(w, 200, "成功", nil)
 	case http.MethodGet:
 		body, err := os.ReadFile(path)

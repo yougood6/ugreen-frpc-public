@@ -420,6 +420,135 @@ body {
   overflow: hidden;
 }
 
+.top-toolbar-card {
+  flex-shrink: 0;
+}
+
+.top-toolbar-card .toolbar {
+  flex-wrap: nowrap;
+}
+
+.top-toolbar-card .status-wrap {
+  margin-left: auto;
+}
+
+.config-tabs {
+  flex-shrink: 0;
+  display: flex;
+  gap: 4px;
+  padding: 0 4px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.config-tab {
+  padding: 8px 22px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+
+.config-tab:hover {
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.config-tab.active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+
+.tab-panel {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.simple-columns {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 10px;
+}
+
+.simple-left {
+  flex: 0 0 320px;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.simple-left .form-grid {
+  grid-template-columns: minmax(0, 1fr) 120px;
+  gap: 10px 12px;
+}
+
+.simple-left .field-block--sm {
+  max-width: none;
+}
+
+.simple-left .field-block--wide {
+  grid-column: 1 / -1;
+}
+
+.simple-right {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.tab-actions {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.toml-card {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 10px;
+}
+
+.toml-editor {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid #2d333b;
+  border-radius: var(--radius-sm);
+  background: #282c34;
+}
+
+.toml-editor .cm-editor {
+  height: 100%;
+}
+
+.toml-editor .cm-editor.cm-focused {
+  outline: none;
+}
+
+.toml-editor .cm-gutters {
+  background: #21252b;
+  color: #6b7280;
+}
+
+.toml-editor .cm-activeLine,
+.toml-editor .cm-activeLineGutter {
+  background: rgba(255, 255, 255, 0.04);
+}
+
 .config-left {
   flex: 1 1 520px;
   width: auto;
@@ -581,12 +710,12 @@ body {
   font-weight: 500;
 }
 
-.proxy-table .col-type { width: 54px; }
-.proxy-table .col-local-ip { width: 104px; }
-.proxy-table .col-port { width: 64px; }
+.proxy-table .col-type { width: 50px; }
+.proxy-table .col-local-ip { width: 96px; }
+.proxy-table .col-port { width: 68px; }
 
 .proxy-table .col-actions {
-  width: 68px;
+  width: 64px;
   padding-left: 4px;
   padding-right: 8px;
   text-align: right !important;
@@ -1089,6 +1218,23 @@ body {
 }
 
 @media (max-width: 560px) {
+  .top-toolbar-card .toolbar {
+    flex-wrap: wrap;
+  }
+
+  .top-toolbar-card .status-wrap {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .config-tab {
+    padding: 8px 14px;
+  }
+
+  .tab-actions {
+    flex-wrap: wrap;
+  }
+
   .panel-body {
     overflow: auto;
   }
@@ -1187,6 +1333,22 @@ body {
 
   .proxy-table .col-actions {
     width: 58px;
+  }
+}
+
+@media (max-width: 800px) {
+  .simple-columns {
+    flex-direction: column;
+    overflow: auto;
+  }
+
+  .simple-left {
+    flex: none;
+    width: 100%;
+  }
+
+  .simple-right {
+    min-height: 260px;
   }
 }
 
