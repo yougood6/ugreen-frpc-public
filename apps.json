@@ -10,8 +10,8 @@
       "upk_version": "0.72.1.0001",
       "release_tag": "v0.72.1.0001",
       "download_urls": {
-        "amd64": "https://gitee.com/yougood6/ugreen-frpc-public/releases/download/v0.72.1.0001/amd64_nasync_com.personal.oshima.frpc_0.72.1.0001.upk",
-        "arm64": "https://gitee.com/yougood6/ugreen-frpc-public/releases/download/v0.72.1.0001/arm64_nasync_com.personal.oshima.frpc_0.72.1.0001.upk"
+        "amd64": "https://github.com/yougood6/ugreen-frpc-public/releases/download/v0.72.1.0001/amd64_nasync_com.personal.oshima.frpc_0.72.1.0001.upk",
+        "arm64": "https://github.com/yougood6/ugreen-frpc-public/releases/download/v0.72.1.0001/arm64_nasync_com.personal.oshima.frpc_0.72.1.0001.upk"
       },
       "platforms": [
         "amd64",
