@@ -67,7 +67,7 @@ Linux/macOS：
 sh scripts/fetch-frp.sh
 ```
 
-脚本默认下载 frp `v0.72.0`，并放到：
+脚本默认下载 frp `v0.72.1`，并放到：
 
 - `frpc/rootfs_amd64/bin/frpc`
 - `frpc/rootfs_arm64/bin/frpc`
