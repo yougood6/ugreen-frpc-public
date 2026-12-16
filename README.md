@@ -114,11 +114,11 @@ pnpm run dev
 
 ## 链接
 
-- 源码仓库：`https://gitee.com/yougood6/ugreen-frpc-public`
+- 源码仓库：`https://github.com/yougood6/ugreen-frpc-public`
 - 帮助文档：[HELP.md](HELP.md)
 - 隐私政策：[PRIVACY.md](PRIVACY.md)
 - 用户协议：[USER_AGREEMENT.md](USER_AGREEMENT.md)
-- 技术支持：`https://gitee.com/yougood6/ugreen-frpc-public/issues`
+- 技术支持：`https://github.com/yougood6/ugreen-frpc-public/issues`
 - 联系邮箱：`yougood6@qq.com`
 
 > 发布前请把上述 `ugreen-frpc-public` 地址替换为实际公开仓库地址，并同步修改 `frpc/project.yaml`。
