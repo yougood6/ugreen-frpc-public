@@ -293,8 +293,8 @@ const runningMode = ref('json')
 const tomlText = ref('')
 const tomlEditorRef = ref(null)
 
-const privacyUrl = 'https://gitee.com/yougood6/ugreen-frpc-public/blob/main/PRIVACY.md'
-const termsUrl = 'https://gitee.com/yougood6/ugreen-frpc-public/blob/main/USER_AGREEMENT.md'
+const privacyUrl = 'https://github.com/yougood6/ugreen-frpc-public/blob/main/PRIVACY.md'
+const termsUrl = 'https://github.com/yougood6/ugreen-frpc-public/blob/main/USER_AGREEMENT.md'
 const PRIVACY_KEY = 'frpc.privacyAccepted.v1'
 const TAB_KEY = 'frpc.activeTab.v1'
 
