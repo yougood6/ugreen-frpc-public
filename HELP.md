@@ -160,7 +160,7 @@ fatal error: removed GODEBUG "tlskyber" set to old value "0"
 ## 11. 技术支持
 
 - 邮箱：`yougood6@qq.com`
-- Issue：`https://gitee.com/yougood6/ugreen-frpc-public/issues`
+- Issue：`https://github.com/yougood6/ugreen-frpc-public/issues`
 
 ---
 
