@@ -101,6 +101,7 @@
                       <td class="col-port">{{ proxy.localPort || '-' }}</td>
                       <td class="col-port">{{ proxy.remotePort || '-' }}</td>
                       <td class="col-actions">
+                        <button class="link-btn" @click="openRemoteProxy(proxy)" :title="remoteProxyUrl(proxy) || '请先填写服务器地址'">打开</button>
                         <button class="link-btn" @click="openProxyModal(index)">编辑</button>
                         <button class="link-btn danger" @click="removeProxy(index)">删除</button>
                       </td>
@@ -611,6 +612,26 @@ function confirmProxyModal() {
 
 function removeProxy(index) {
   form.value.proxies.splice(index, 1)
+}
+
+function remoteProxyUrl(proxy) {
+  const addr = String(form.value.serverAddr || '').trim().replace(/^https?:\/\//i, '').replace(/\/+$/, '')
+  const port = Number(proxy.remotePort) || 0
+  if (!addr || port < 1) return ''
+  return `http://${addr}:${port}`
+}
+
+function openRemoteProxy(proxy) {
+  if (!String(form.value.serverAddr || '').trim()) {
+    showMsg('请先填写服务器地址', 'error')
+    return
+  }
+  const url = remoteProxyUrl(proxy)
+  if (!url) {
+    showMsg('该代理缺少远程端口', 'error')
+    return
+  }
+  window.open(url, '_blank', 'noopener,noreferrer')
 }
 
 async function checkStatus() {

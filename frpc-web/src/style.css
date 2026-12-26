@@ -715,7 +715,7 @@ body {
 .proxy-table .col-port { width: 68px; }
 
 .proxy-table .col-actions {
-  width: 64px;
+  width: 96px;
   padding-left: 4px;
   padding-right: 8px;
   text-align: right !important;
@@ -1332,7 +1332,7 @@ body {
   }
 
   .proxy-table .col-actions {
-    width: 58px;
+    width: 90px;
   }
 }
 
