@@ -5,32 +5,32 @@
       "display_name": "Frpc 客户端",
       "description": "面向绿联 NAS 的第三方 frp 图形化客户端，基于官方 frpc 二进制。可图形化填写 frps 地址、端口和 Token，添加多条 TCP / UDP 端口映射，并可一键打开映射后的远程地址；HTTP、HTTPS、STCP、XTCP 等协议可在 TOML 模式中直接编辑，带行号和语法高亮。简易模式与 TOML 模式两套配置独立保存，支持一键启动/停止、查看运行状态与日志。配置仅保存在本机，不上传任何数据。需要自备 frps 服务器，支持 amd64 / arm64。",
       "homepage_url": "https://github.com/yougood6/ugreen-frpc-public",
-      "updated_at": "2026-12-26",
-      "version": "0.72.1",
-      "upk_version": "0.72.1.0009",
-      "release_tag": "v0.72.1.0009",
+      "updated_at": "2026-12-29",
+      "version": "0.73.0",
+      "upk_version": "0.73.0.0010",
+      "release_tag": "v0.73.0.0010",
       "download_urls": {
-        "amd64": "https://github.com/yougood6/ugreen-frpc-public/releases/download/v0.72.1.0009/amd64_nasync_com.personal.oshima.frpc_0.72.1.0009.upk",
-        "arm64": "https://github.com/yougood6/ugreen-frpc-public/releases/download/v0.72.1.0009/arm64_nasync_com.personal.oshima.frpc_0.72.1.0009.upk"
+        "amd64": "https://github.com/yougood6/ugreen-frpc-public/releases/download/v0.73.0.0010/amd64_nasync_com.personal.oshima.frpc_0.73.0.0010.upk",
+        "arm64": "https://github.com/yougood6/ugreen-frpc-public/releases/download/v0.73.0.0010/arm64_nasync_com.personal.oshima.frpc_0.73.0.0010.upk"
       },
       "assets": [
         {
           "kind": "upk",
           "platform": "amd64",
-          "url": "https://github.com/yougood6/ugreen-frpc-public/releases/download/v0.72.1.0009/amd64_nasync_com.personal.oshima.frpc_0.72.1.0009.upk",
-          "file_name": "amd64_nasync_com.personal.oshima.frpc_0.72.1.0009.upk",
+          "url": "https://github.com/yougood6/ugreen-frpc-public/releases/download/v0.73.0.0010/amd64_nasync_com.personal.oshima.frpc_0.73.0.0010.upk",
+          "file_name": "amd64_nasync_com.personal.oshima.frpc_0.73.0.0010.upk",
           "label": "amd64 安装包",
-          "size": 8764526,
-          "sha256": "915b45407725d615f5c789d93a9dc715202bed6144d0a593f0d4e395245d56a4"
+          "size": 8840129,
+          "sha256": "80e9b9c959b010c1812eb3130d0e1442da1da574a37299bc6251701f600d8601"
         },
         {
           "kind": "upk",
           "platform": "arm64",
-          "url": "https://github.com/yougood6/ugreen-frpc-public/releases/download/v0.72.1.0009/arm64_nasync_com.personal.oshima.frpc_0.72.1.0009.upk",
-          "file_name": "arm64_nasync_com.personal.oshima.frpc_0.72.1.0009.upk",
+          "url": "https://github.com/yougood6/ugreen-frpc-public/releases/download/v0.73.0.0010/arm64_nasync_com.personal.oshima.frpc_0.73.0.0010.upk",
+          "file_name": "arm64_nasync_com.personal.oshima.frpc_0.73.0.0010.upk",
           "label": "arm64 安装包",
-          "size": 7478256,
-          "sha256": "91be472c1567cfd0329bd258249389d8c8c9e176528492f8dfc46fdf97f07c7b"
+          "size": 7568238,
+          "sha256": "60c4155adc79e82c7681dffbc36f8d9bc60643a03852d4f9acd53110440892bc"
         }
       ],
       "platforms": [
@@ -41,7 +41,7 @@
       "app_type": "native",
       "icon_url": "https://raw.githubusercontent.com/yougood6/ugreen-frpc-public/main/frpc/rootfs_common/icon.png",
       "post_install_note": "安装后打开应用，填写你自己的 frps 地址、端口和 Token 即可使用。",
-      "release_notes": "简易模式代理列表新增「打开」按钮，可一键打开映射后的远程地址（http://服务器地址:远程端口）。"
+      "release_notes": "更新官方 frpc 客户端到 v0.73.0。"
     }
   ]
 }

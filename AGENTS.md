@@ -5,7 +5,7 @@
 ## 项目概况
 
 - **Frpc 客户端**：绿联 NAS（UGOS Pro）原生应用，Go 管理服务驱动官方 `frpc` 二进制，Vue 3 + Vite 前端做图形化配置。
-- AppID：`com.personal.oshima.frpc`；`product_series: nasync`；当前版本 `0.72.1`（已发布 `v0.72.1.0009`）。
+- AppID：`com.personal.oshima.frpc`；`product_series: nasync`；当前版本 `0.73.0`（已发布 `v0.73.0.0010`，frpc v0.73.0）。
 - 公开仓库：https://github.com/yougood6/ugreen-frpc-public （唯一需要手动推送的 remote；Gitee 仓库由平台自动从 GitHub 同步）
 - 第三方应用商店源：根目录 `apps.json`，商店读取 https://raw.githubusercontent.com/yougood6/ugreen-frpc-public/main/apps.json
 
@@ -28,7 +28,7 @@ frpc/               UGOS 应用包骨架
   project.yaml      应用清单（AppID、版本、链接、i18n）
   rootfs_*/bin/     app.sh 与编译产物（产物不入 Git）
   rootfs_common/    icon.png 等
-scripts/            fetch-frp.ps1/.sh：下载官方 frpc 二进制（默认 v0.72.1）
+scripts/            fetch-frp.ps1/.sh：下载官方 frpc 二进制（默认 v0.73.0）
 docs/               README、截图、脱敏后的自测说明
 apps.json           第三方商店应用源
 pack.ps1/.bat       Windows 一键构建 + 打包入口
@@ -41,7 +41,7 @@ pack.ps1/.bat       Windows 一键构建 + 打包入口
 > UGOS 会设置 `GODEBUG=tlskyber=0`，Go 1.27 已移除该设置，用 1.27 直接编译会在 NAS 启动失败。不要绕过 `GOTOOLCHAIN`。
 
 ```powershell
-# 首次或升级 frpc 后：拉取官方二进制（默认 v0.72.1，可用 -Version 指定）
+# 首次或升级 frpc 后：拉取官方二进制（默认 v0.73.0，可用 -Version 指定）
 powershell -ExecutionPolicy Bypass -File .\scripts\fetch-frp.ps1
 
 # 一键打包（前端构建 → Go 交叉编译 → ugcli pack）
@@ -81,7 +81,7 @@ cd frpc-web; pnpm install; pnpm run dev                              # /frpc 代
 
 ## 已知待办 / 注意点
 
-- 应用内外链已统一改为 GitHub。`project.yaml` 和 `frpc-web/src/App.vue` 的链接会打进 upk：已发布的 `v0.72.1.0009` 安装包内仍是旧的 Gitee 链接，需下次重新打包后才生效。
+- 应用内外链已统一改为 GitHub。`project.yaml` 和 `frpc-web/src/App.vue` 的链接会打进 upk：`v0.73.0.0010` 起包内链接已为 GitHub（`v0.72.1.0009` 及更早的包内仍是旧 Gitee 链接）。
 - 上架资质（备案、软著、身份证、承诺函等）与绿联官方商店流程暂缓；当前以论坛发布 + 社区第三方商店为主。
 - 若实机打开页面空白：先确认 UGOS 应用代理是否经 `127.0.0.1` 访问；必要时回退监听地址并补 Origin/Host 校验，不要裸开 `0.0.0.0`。
 

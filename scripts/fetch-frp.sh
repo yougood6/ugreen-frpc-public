@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-VERSION="${1:-0.72.1}"
+VERSION="${1:-0.73.0}"
 ROOT=$(CDPATH= cd "$(dirname "$0")/.." && pwd)
 CACHE="${TMPDIR:-/tmp}/frp-$VERSION"
 mkdir -p "$CACHE"
